@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:Fell;font-style:italic;src:url(assets/im-fell-dw-pica-latin-400-italic.woff2)}
+@font-face{font-family:Hand;src:url(assets/shantell-sans-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1440px;background:#f6cdbd;position:relative;overflow:hidden;text-align:center;color:#8c1c13}
+h1{font:italic 400 138px/1 Fell;letter-spacing:-3px;padding-top:52px}
+p{font:400 28px/1.42 Hand;color:#23473f;margin-top:16px}
+.cab{position:absolute;left:62px;top:354px;width:956px;height:924px;background:#23473f;border-radius:6px;padding:40px 18px 18px;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(4,1fr);gap:12px}
+.top{position:absolute;left:40px;top:336px;width:1000px;height:26px;background:#23473f;border-radius:13px;z-index:2}
+.sc{position:absolute;left:62px;top:362px;width:956px;height:18px;z-index:2;background:radial-gradient(circle at 50% 0,#f2b84b 13px,transparent 13.6px) 0 0/29.875px 18px}
+.foot{position:absolute;top:1276px;width:58px;height:34px;background:#23473f;clip-path:polygon(0 0,100% 0,72% 100%,28% 100%)}
+.c{position:relative;background:#fdf8ea;border-radius:3px;box-shadow:inset 0 9px 12px -5px #23473f66,inset 0 -7px 0 #ead9b8;display:flex;align-items:center;justify-content:center;padding-bottom:5px}
+.c img{display:block}
+.n{background:var(--b);border-radius:110px 110px 3px 3px;align-items:flex-end;padding-bottom:9px;box-shadow:inset 0 10px 14px -4px #0005,inset 0 -9px 0 #0002}
+.n img{filter:drop-shadow(0 4px 3px #0005)}
+.sw{width:98px;height:98px;background:#ff5200;border-radius:22px;display:flex;align-items:center;justify-content:center}
+.cc{position:absolute;left:50%;transform:translateX(-50%);top:1318px;width:310px}
+</style><h1>In good company</h1>
+<p>We’ve built meaningful relationships. With those who<br>appreciate the extraordinary in the everyday.</p>
+<div class="top"></div><div class="sc"></div><div class="cab" id="k"></div>
+<i class="foot" style="left:92px"></i><i class="foot" style="right:92px"></i>
+<img class="cc" src="assets/curiocasa.svg">
+<script>
+const L=[['google.svg',214],['amex.svg',106],['o_rubis.png',148,'#f2b84b'],['swiggy.svg',50,0,1],
+['sony.svg',178],['o_vases.png',124,'#9cc3cf'],['infosys.svg',152],['wipro.svg',158],
+['linkedin.svg',166],['disney.svg',212],['deloitte.svg',168],['o_sheep.png',186,'#d9503a'],
+['o_arc.png',130,'#e9a3a0'],['facebook.svg',206],['hul.svg',180],['visa.svg',140],
+['dell.svg',108],['mmt.svg',182],['o_tray.png',196,'#f2b84b'],['standard.png',150]];
+k.innerHTML=L.map(([s,w,b,q])=>{const i=`<img src="assets/${s}" style="width:${w}px">`;return `<div class="c ${b?'n':''}" style="--b:${b}">${q?`<div class="sw">${i}</div>`:i}</div>`}).join('')
+</script>
