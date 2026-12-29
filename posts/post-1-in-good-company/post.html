@@ -17,7 +17,7 @@ p{font:400 28px/1.5 Inter,sans-serif;color:#7d5a45;margin-top:28px}
 <div class="rows" id="k"></div>
 <img class="cc" src="assets/curiocasa.svg">
 <script>
-const L=[['google.svg',196],['amex.svg',90],['swiggy.svg',46,1],['sony.svg',156],['infosys.svg',146],['wipro.svg',154],['linkedin.svg',160],['disney.svg',204],['deloitte.svg',164],['facebook.svg',196],['hul.svg',176],['visa.svg',132],['dell.svg',96],['mmt.svg',184],['standard.png',134]];
+const L=[['google.svg',196],['amex.png',164],['swiggy.svg',46,1],['sony.svg',156],['infosys.svg',146],['wipro.svg',154],['linkedin.svg',160],['disney.svg',204],['deloitte.svg',164],['facebook.svg',196],['hul.svg',176],['visa.svg',132],['dell.svg',96],['mmt.svg',184],['standard.png',134]];
 const g='<div class="c g"></div>';let h='';
 for(let i=0;i<15;i+=3)h+='<div class="r">'+g+L.slice(i,i+3).map(([s,w,q])=>{const m=`<img src="assets/${s}" style="width:${w}px">`;return `<div class="c">${q?`<div class="sw">${m}</div>`:m}</div>`}).join('')+g+'</div>';
 k.innerHTML=h;
