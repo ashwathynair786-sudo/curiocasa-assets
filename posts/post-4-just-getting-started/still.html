@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Post 4 still</title><style>@font-face{font-family:Gilda;src:url(assets/gilda-display-latin-400-normal.woff2)}@font-face{font-family:Inter;src:url(assets/Inter-Regular.otf)}body{margin:0}canvas{display:block}</style>
+<canvas id="c"></canvas><script>
+// #p = portrait 1080x1440, #l = landscape 1440x1080
+const land_=location.hash=='#l';window.VW=land_?1440:1080;window.VH=land_?1080:1440;c.width=VW;c.height=VH;
+</script><script src="assets/data.js"></script><script src="map.js"></script><script>
+const Z='#fbf5ea',fade=(x0,y0,x1,y1,st,r)=>{const q=g.createLinearGradient(x0,y0,x1,y1);st.forEach(([o,a])=>q.addColorStop(o,Z+a));g.fillStyle=q;g.fillRect(...r)};
+const s=1.2,at_=land_?[1010,600]:[570,800];
+window.STILL={cam:()=>({x:mid[0]-(at_[0]-W/2)/s,y:mid[1]-(at_[1]-H/2)/s,w:W/s,s,ky:1,ca:1,sa:0,near:0}),end(){g.globalAlpha=1;
+ if(land_)fade(480,0,790,0,[[0,'ff'],[.45,'e6'],[1,'00']],[0,0,790,H]);
+ else{fade(0,250,0,400,[[0,'ff'],[.3,'f0'],[1,'00']],[0,0,W,400]);fade(0,1140,0,1215,[[0,'00'],[.75,'f4'],[1,'ff']],[0,1140,W,H])}
+ label('Hyderabad',P(...Y),-62,-26,'right',1);label('Bangalore',P(...B),62,-26,'left',1);
+ if(land_){['One dream,','two cities','and endless','possibilities.'].forEach((l,i)=>txt(l,84,310+i*116,'106px Gilda',C.ink,'left',-2));
+  txt('The Curio Casa story',86,752,'36px Inter',C.mid,'left');txt('is only beginning.',86,800,'36px Inter',C.mid,'left');g.drawImage(logo,58,866,330,94);txt('Map data © OpenStreetMap contributors',86,1046,'17px Inter','#8d6d59','left')}
+ else{txt('One dream, two cities',W/2,170,'92px Gilda',C.ink,'center',-2);txt('and endless possibilities.',W/2,278,'92px Gilda',C.ink,'center',-2);
+  txt('The Curio Casa story is only beginning.',W/2,1258,'38px Inter',C.mid);g.drawImage(logo,W/2-165,1286,330,94);txt('Map data © OpenStreetMap contributors',W/2,1420,'17px Inter','#8d6d59')}}};
+window.ready=Promise.all([document.fonts.load('40px Gilda'),document.fonts.load('40px Inter'),mark.decode(),logo.decode()]).then(()=>draw(25.4));
+</script>

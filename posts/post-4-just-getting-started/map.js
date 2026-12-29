@@ -1,4 +1,4 @@
-const W=1080,H=1920,FPS=30,DUR=25.5,D=window.DATA,cv=document.getElementById('c'),g=cv.getContext('2d');
+const W=window.VW||1080,H=window.VH||1920,FPS=30,DUR=25.5,D=window.DATA,cv=document.getElementById('c'),g=cv.getContext('2d');
 const C={ink:'#5b3a29',acc:'#b0562f',mid:'#9b5d43',land:'#f4ead9',water:'#c8d9d6',cream:'#fbf5ea'};
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lin=(t,a,b)=>cl((t-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k;
 const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,sine=x=>.5-.5*Math.cos(Math.PI*x),out=x=>1-Math.pow(1-x,3),back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -19,7 +19,7 @@ const T={z1:[2.5,5.3],pin1:5.0,z2:[7.6,9.7],drive:[9.2,14.2],z3:[13.9,16.5],pin2
 const mid=[(B[0]+Y[0])/2+6,(B[1]+Y[1])/2],R0=[mid[0],mid[1]-10,680],R1=[mid[0]+8,mid[1]-62,850],SW=.6;
 const du=t=>sine(lin(t,...T.drive));
 const fol=t=>{const p=smoothAt(cl(du(t),0,1),.03);return[p[0],p[1]-12,215]};
-function cam(t){let c,a=0;const s1=[B[0],B[1]-.02,SW],s1b=[B[0],B[1]-.02,SW*.86],s2=[Y[0],Y[1]-.02,SW],s2b=[Y[0],Y[1]-.02,SW*.86];
+function cam(t){if(window.STILL)return STILL.cam();let c,a=0;const s1=[B[0],B[1]-.02,SW],s1b=[B[0],B[1]-.02,SW*.86],s2=[Y[0],Y[1]-.02,SW],s2b=[Y[0],Y[1]-.02,SW*.86];
  if(t<T.z1[0])c=[R0[0],R0[1],R0[2]*(1.06-.06*sine(t/T.z1[0]))];
  else if(t<T.z1[1])c=vw(R0,s1,io(lin(t,...T.z1)));
  else if(t<T.z2[0])c=vw(s1,s1b,sine(lin(t,T.z1[1],T.z2[0])));
@@ -122,6 +122,7 @@ window.draw=t=>{K=cam(t);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle
  // opening title
  const o=1-io(lin(t,2.35,3.0));if(o>0){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#fbf5eaf2');gr.addColorStop(.5,'#fbf5eadb');gr.addColorStop(1,'#fbf5ea99');g.globalAlpha=o;g.fillStyle=gr;g.fillRect(0,0,W,H);rise('& we’re just',860,'150px Gilda',C.ink,t,.1,-3);rise('getting started',1020,'150px Gilda',C.acc,t,.42,-3);g.globalAlpha=1}
  // ending
+ if(window.STILL)return STILL.end();
  if(t>T.z4[0]+1){const e=lin(t,T.end-.5,T.end+.4);const gt=g.createLinearGradient(0,0,0,640);gt.addColorStop(0,'#fbf5ea');gt.addColorStop(.72,'#fbf5eaf2');gt.addColorStop(1,'#fbf5ea00');g.globalAlpha=e;g.fillStyle=gt;g.fillRect(0,0,W,640);const gb=g.createLinearGradient(0,1390,0,H);gb.addColorStop(0,'#fbf5ea00');gb.addColorStop(.16,'#fbf5eaf2');gb.addColorStop(1,'#fbf5ea');g.fillStyle=gb;g.fillRect(0,1390,W,H-1390);g.globalAlpha=1;
   label('Hyderabad',P(...Y),-62,-26,'right',e);label('Bangalore',P(...B),62,-26,'left',e);
   rise('One dream, two cities',355,'92px Gilda',C.ink,t,T.end,-2);rise('and endless possibilities.',465,'92px Gilda',C.ink,t,T.end+.35,-2);
