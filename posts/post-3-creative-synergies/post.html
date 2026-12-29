@@ -10,12 +10,14 @@ p{font:400 28px/1.5 Inter;color:#7d5a45;margin-top:26px}
 .c{height:182px;background:#fffdfa;border-radius:3px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #6b46320d}
 .g{position:absolute;left:0;right:0;bottom:0;height:128px;background:#fffdfa;border-top:3px solid #9b5d43}
 .g img{width:262px;margin-top:26px}
+.sky{position:absolute;inset:0;-webkit-mask:linear-gradient(#000 45%,#0000 88%)}.a{fill:#ecdcc6;filter:blur(3px);opacity:.75}.n{fill:#e2ccb0;filter:blur(1.5px);opacity:.62}
+h1,p{position:relative;z-index:1}
 </style><h1>Creative Synergies</h1>
 <p>We’ve built meaningful relationships. With those who<br>appreciate the extraordinary in the everyday.</p>
-<div id="k"></div><div class="g"><img src="assets/curiocasa.svg"></div>
+<svg class="sky" viewBox="0 0 1080 1440"><path class="a" d="M0 1312V560H46V520H58V470H62V520H74V560H112V640H140V486L212 446V640H232V540H250V516H300V540H318V430H330V408H344V372H348V408H362V430H374V600H700V470H716V448H764V470H780V590H800V424Q838 372 876 424V610H900V500H914V480H968V500H982V570H1000V462L1056 500V600H1080V1312Z"/><path class="n" d="M0 1312V668H34V640H86V668H100V590H112V572H168V590H182V700H214V604L276 566V700H300V620H356V590H362V548H366V590H380V1312ZM700 1312V640H712V560H724V544H774V560H786V680H812V612H826V592H834V556H838V592H884V612H898V690H926V574Q962 538 998 574V660H1022V622H1080V1312Z"/></svg><div id="k"></div><div class="g"><img src="assets/curiocasa.svg"></div>
 <script>
-const T=[[50,'#dcc5a8',18,120,[['sattva.png',150],['brigade.svg',122],['sobha.png',182]]],
-[388,'#c49f7c',92,120,[['prestige.svg',124],['aparna.svg',134],['embassy.svg',206],['birla.svg',212]]],
-[726,'#dcc5a8',166,120,[['puravankara.svg',206],['sumadhura.svg',218],['total.png',210]]]];
+const T=[[50,'#cfae8a',18,120,[['sattva.png',150],['brigade.svg',122],['sobha.png',182]]],
+[388,'#b58a64',92,120,[['prestige.svg',124],['aparna.svg',134],['embassy.svg',206],['birla.svg',212]]],
+[726,'#cfae8a',166,120,[['puravankara.svg',206],['sumadhura.svg',218],['total.png',210]]]];
 k.innerHTML=T.map(([x,b,l,w,L])=>`<div class="t" style="left:${x}px;background:${b};--l:${l}px;--w:${w}px">${L.map(([s,w])=>`<div class="c"><img src="assets/${s}" style="width:${w}px"></div>`).join('')}</div>`).join('');
 </script>
