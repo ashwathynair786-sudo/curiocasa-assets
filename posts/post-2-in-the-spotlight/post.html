@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:Gilda;src:url(assets/gilda-display-latin-400-normal.woff2)}
+@font-face{font-family:Inter;src:url(assets/Inter-Regular.otf)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1440px;background:linear-gradient(#dcc4a7,#e6d3bb 50%,#eadac5);position:relative;overflow:hidden;text-align:center;color:#6b4632}
+.beam{position:absolute;inset:0;filter:blur(7px)}
+.beam i{position:absolute;inset:0;background:linear-gradient(#fffaf0f2,#fff8ea99 55%,#fff8ea73);clip-path:polygon(43% -2%,57% -2%,101% 84%,-1% 84%)}
+.pool{position:absolute;left:-12px;top:1100px;width:1104px;height:220px;border-radius:50%;background:#fff8ea80;filter:blur(7px)}
+h1{position:relative;font:400 98px/1 Gilda;letter-spacing:-2px;padding-top:104px}
+p{position:relative;font:400 28px/1.5 Inter;color:#74513c;margin-top:28px}
+.w{position:absolute;left:72px;top:392px;width:936px;height:841px;transform:rotate(-2.6deg);filter:drop-shadow(0 2px 2px #5a38201f) drop-shadow(0 22px 26px #5a382045)}
+.paper{position:absolute;inset:0;background:#f7efdf}
+.paper img{width:100%;height:100%;mix-blend-mode:multiply;display:block;filter:saturate(.88)}
+.f{position:absolute;inset:0;background:linear-gradient(90deg,#0000 47%,#6b46321c 49.9%,#ffffff70 50.1%,#0000 53%),linear-gradient(#0000 50%,#6b463218 52.9%,#ffffff66 53.1%,#0000 56%)}
+.w svg{position:absolute;inset:0;overflow:visible}
+.cc{position:absolute;left:50%;transform:translateX(-50%);top:1318px;width:270px}
+</style>
+<div class="beam"><i></i></div><div class="pool"></div>
+<h1>In the spotlight</h1>
+<p>Curio Casa’s Jubilee Hills showroom, in the pages of<br>Hyderabad Spotlight, powered by Hyderabad Times.</p>
+<div class="w"><div class="paper" id="k"><img src="assets/clipping.jpg"><div class="f"></div></div>
+<svg viewBox="0 0 936 841" fill="none" stroke="#b0623c" stroke-width="4" stroke-linecap="round"><path d="M190 181C130 171 32 174 18 203c-12 27 58 34 112 33 58-1 88-12 85-32-4-21-72-31-142-24"/></svg></div>
+<img class="cc" src="assets/curiocasa.svg">
+<script>
+let s=7;const r=()=>(s=s*16807%2147483647)/2147483647,P=[];const W=936,H=841;let v=0;
+P.push([0,0],[W,0]);
+for(let y=0;y<H-8;y+=5+r()*9){v=v*.8+(r()-.5)*4;P.push([W-5+v,y])}v=0;
+for(let x=W-6;x>4;x-=5+r()*9){v=v*.82+(r()-.5)*7;P.push([x,H-10+v])}
+k.style.clipPath='polygon('+P.map(p=>p.map(n=>n.toFixed(1)+'px').join(' ')).join(',')+')';
+</script>
