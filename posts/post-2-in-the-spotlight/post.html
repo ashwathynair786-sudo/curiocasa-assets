@@ -1,30 +1,25 @@
 <!DOCTYPE html><meta charset="utf-8"><style>
-@font-face{font-family:Gilda;src:url(assets/gilda-display-latin-400-normal.woff2)}
+@font-face{font-family:IS;src:url(assets/instrument-serif-latin-400-normal.woff2)}
+@font-face{font-family:IS;font-style:italic;src:url(assets/instrument-serif-latin-400-italic.woff2)}
 @font-face{font-family:Inter;src:url(assets/Inter-Regular.otf)}
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1440px;background:linear-gradient(#dcc4a7,#e6d3bb 50%,#eadac5);position:relative;overflow:hidden;text-align:center;color:#6b4632}
-.beam{position:absolute;inset:0;filter:blur(7px)}
-.beam i{position:absolute;inset:0;background:linear-gradient(#fffaf0f2,#fff8ea99 55%,#fff8ea73);clip-path:polygon(43% -2%,57% -2%,101% 84%,-1% 84%)}
-.pool{position:absolute;left:-12px;top:1100px;width:1104px;height:220px;border-radius:50%;background:#fff8ea80;filter:blur(7px)}
-h1{position:relative;font:400 98px/1 Gilda;letter-spacing:-2px;padding-top:104px}
-p{position:relative;font:400 28px/1.5 Inter;color:#74513c;margin-top:28px}
-.w{position:absolute;left:72px;top:392px;width:936px;height:841px;transform:rotate(-2.6deg);filter:drop-shadow(0 2px 2px #5a38201f) drop-shadow(0 22px 26px #5a382045)}
-.paper{position:absolute;inset:0;background:#f7efdf}
-.paper img{width:100%;height:100%;mix-blend-mode:multiply;display:block;filter:saturate(.88)}
-.f{position:absolute;inset:0;background:linear-gradient(90deg,#0000 47%,#6b46321c 49.9%,#ffffff70 50.1%,#0000 53%),linear-gradient(#0000 50%,#6b463218 52.9%,#ffffff66 53.1%,#0000 56%)}
+body{width:1080px;height:1440px;background:#fff;position:relative;overflow:hidden;color:#111}
+h1{position:absolute;left:36px;top:62px;font:400 176px/.95 IS;letter-spacing:-5px;white-space:nowrap}
+.w{position:absolute;left:16px;top:304px;width:1048px;height:946px;filter:drop-shadow(0 1px 2px #0003) drop-shadow(0 14px 22px #0000002e)}
+.paper{position:absolute;inset:0;background:#f5f3ed}
+.paper img{width:100%;height:100%;mix-blend-mode:multiply;display:block}
+.f{position:absolute;inset:0;background:linear-gradient(90deg,#0000 48%,#00000014 49.9%,#ffffff55 50.1%,#0000 52%)}
 .w svg{position:absolute;inset:0;overflow:visible}
-.cc{position:absolute;left:50%;transform:translateX(-50%);top:1318px;width:270px}
+.b{position:absolute;left:36px;right:36px;top:1318px;display:flex;justify-content:space-between;align-items:center;font:400 25px/1.4 Inter;color:#333}
+.b img{width:262px}
 </style>
-<div class="beam"><i></i></div><div class="pool"></div>
-<h1>In the spotlight</h1>
-<p>Curio Casa’s Jubilee Hills showroom, in the pages of<br>Hyderabad Spotlight, powered by Hyderabad Times.</p>
+<h1>In the <em>spotlight</em></h1>
 <div class="w"><div class="paper" id="k"><img src="assets/clipping.jpg"><div class="f"></div></div>
-<svg viewBox="0 0 936 841" fill="none" stroke="#b0623c" stroke-width="4" stroke-linecap="round"><path d="M190 181C130 171 32 174 18 203c-12 27 58 34 112 33 58-1 88-12 85-32-4-21-72-31-142-24"/></svg></div>
-<img class="cc" src="assets/curiocasa.svg">
+<svg viewBox="0 0 1048 946" fill="none" stroke="#e8192c" stroke-width="4.5" stroke-linecap="round"><path id="o"/></svg></div>
+<div class="b"><span>Hyderabad Spotlight, powered by Hyderabad Times<br>27 December 2026</span><img src="assets/curiocasa.svg"></div>
 <script>
-let s=7;const r=()=>(s=s*16807%2147483647)/2147483647,P=[];const W=936,H=841;let v=0;
-P.push([0,0],[W,0]);
-for(let y=0;y<H-8;y+=5+r()*9){v=v*.8+(r()-.5)*4;P.push([W-5+v,y])}v=0;
-for(let x=W-6;x>4;x-=5+r()*9){v=v*.82+(r()-.5)*7;P.push([x,H-10+v])}
+let s=11;const r=()=>(s=s*16807%2147483647)/2147483647,P=[[0,0],[1048,0]];let v=0;
+for(let x=1048;x>0;x-=5+r()*9){v=v*.82+(r()-.5)*7;P.push([x,934+v])}P.push([0,934]);
 k.style.clipPath='polygon('+P.map(p=>p.map(n=>n.toFixed(1)+'px').join(' ')).join(',')+')';
+o.setAttribute('d','M202 191C130 180 24 184 9 217c-12 30 62 38 122 37 64-1 100-13 97-36-4-24-80-34-158-26');
 </script>
