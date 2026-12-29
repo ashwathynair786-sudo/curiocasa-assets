@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:Gilda;src:url(assets/gilda-display-latin-400-normal.woff2)}
+@font-face{font-family:Inter;src:url(assets/Inter-Regular.otf)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1440px;background:linear-gradient(#faf5ed,#f3e8d9);position:relative;overflow:hidden;color:#6b4632;text-align:center}
+h1{font:400 98px/1 Gilda;letter-spacing:-2px;padding-top:84px}
+p{font:400 28px/1.5 Inter;color:#7d5a45;margin-top:26px}
+.t{position:absolute;bottom:128px;width:304px;padding:18px 18px 22px;display:grid;gap:16px}
+.t::before{content:"";position:absolute;left:var(--l);width:var(--w);height:28px;top:-28px;background:inherit}
+.c{height:182px;background:#fffdfa;border-radius:3px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #6b46320d}
+.g{position:absolute;left:0;right:0;bottom:0;height:128px;background:#fffdfa;border-top:3px solid #9b5d43}
+.g img{width:262px;margin-top:26px}
+</style><h1>Creative Synergies</h1>
+<p>We’ve built meaningful relationships. With those who<br>appreciate the extraordinary in the everyday.</p>
+<div id="k"></div><div class="g"><img src="assets/curiocasa.svg"></div>
+<script>
+const T=[[50,'#dcc5a8',18,120,[['sattva.png',150],['brigade.svg',122],['sobha.png',182]]],
+[388,'#c49f7c',92,120,[['prestige.svg',124],['aparna.svg',134],['embassy.svg',206],['birla.svg',212]]],
+[726,'#dcc5a8',166,120,[['puravankara.svg',206],['sumadhura.svg',218],['total.png',210]]]];
+k.innerHTML=T.map(([x,b,l,w,L])=>`<div class="t" style="left:${x}px;background:${b};--l:${l}px;--w:${w}px">${L.map(([s,w])=>`<div class="c"><img src="assets/${s}" style="width:${w}px"></div>`).join('')}</div>`).join('');
+</script>
