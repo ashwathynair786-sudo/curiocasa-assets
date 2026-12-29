@@ -1,3 +1,3 @@
 <!DOCTYPE html><meta charset="utf-8"><title>Post 4</title><style>@font-face{font-family:Gilda;src:url(assets/gilda-display-latin-400-normal.woff2)}@font-face{font-family:Inter;src:url(assets/Inter-Regular.otf)}body{margin:0}canvas{display:block}</style>
 <canvas id="c" width="1080" height="1920"></canvas><script src="assets/data.js"></script><script src="map.js"></script>
-<script>window.ready=Promise.all([document.fonts.load('40px Gilda'),document.fonts.load('40px Inter'),mark.decode(),logo.decode()]).then(()=>{if(location.hash!='#r'){const s=performance.now();(function f(){draw(((performance.now()-s)/1000)%DUR);requestAnimationFrame(f)})()}})</script>
+<script>window.ready=Promise.all([document.fonts.load('40px Gilda'),document.fonts.load('40px Inter'),mark.decode(),logo.decode(),shotsReady()]).then(()=>{if(location.hash!='#r'){const s=performance.now();(function f(){draw(((performance.now()-s)/1000)%TOTAL);requestAnimationFrame(f)})()}})</script>
